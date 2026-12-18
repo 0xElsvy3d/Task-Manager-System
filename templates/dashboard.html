@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Summary and progress (FR-11) -->
+<div class="card">
+  <h2>My Progress</h2>
+  <p>Total tasks: <b>{{ total }}</b> &nbsp; Completed: <b>{{ done }}</b> &nbsp; Progress: <b>{{ percent }}%</b></p>
+  <div class="progress-bar"><div style="width: {{ percent }}%"></div></div>
+</div>
+
+<!-- Search, filter and sort (FR-12). This form sends its values in the address (GET). -->
+<div class="card">
+  <form method="get" class="filters">
+    <div><label>Search title</label><input name="q" value="{{ q }}"></div>
+    <div><label>Status</label>
+      <select name="status"><option value="">All</option>
+        {% for s in STATUSES %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}
+      </select></div>
+    <div><label>Priority</label>
+      <select name="priority"><option value="">All</option>
+        {% for p in PRIORITIES %}<option {{ 'selected' if p == priority }}>{{ p }}</option>{% endfor %}
+      </select></div>
+    <div><label>Sort by</label>
+      <select name="sort">
+        <option value="">Newest</option>
+        <option value="deadline" {{ 'selected' if sort == 'deadline' }}>Deadline</option>
+        <option value="priority" {{ 'selected' if sort == 'priority' }}>Priority</option>
+      </select></div>
+    <div><button class="btn" type="submit">Apply</button></div>
+  </form>
+</div>
+
+<!-- Task list (FR-5) -->
+<div class="card">
+  <a class="btn green" href="{{ url_for('add_task') }}">+ Add Task</a>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Title</th><th>Priority</th><th>Deadline</th><th>Status</th></tr>
+    {% for t in tasks %}
+    <tr>
+      <td><a href="{{ url_for('task_details', task_id=t.task_id) }}">{{ t.title }}</a></td>
+      <td><span class="badge {{ t.priority }}">{{ t.priority }}</span></td>
+      <td>{{ t.deadline or '-' }}
+        {% if is_overdue(t) %}<span class="overdue">(Overdue)</span>{% endif %}</td>
+      <td>{{ t.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No tasks found.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</div>
+{% endblock %}

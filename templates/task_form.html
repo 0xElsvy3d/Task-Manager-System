@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- One form used for both Add and Edit. -->
+<div class="card">
+  <h2>{{ 'Add Task' if is_new else 'Edit Task' }}</h2>
+  <form method="post">
+    <label>Title (required)</label>
+    <input name="title" value="{{ task['title'] }}">
+    <label>Description (optional)</label>
+    <textarea name="description">{{ task['description'] or '' }}</textarea>
+    <label>Priority</label>
+    <select name="priority">
+      {% for p in PRIORITIES %}<option {{ 'selected' if p == task['priority'] }}>{{ p }}</option>{% endfor %}
+    </select>
+    <label>Deadline (optional)</label>
+    <input name="deadline" type="date" value="{{ task['deadline'] or '' }}">
+    <label>Status</label>
+    <select name="status">
+      {% for s in STATUSES %}<option {{ 'selected' if s == task['status'] }}>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn grey" href="{{ url_for('dashboard') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

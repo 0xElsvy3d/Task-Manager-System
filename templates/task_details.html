@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ task.title }}</h2>
+  <p><b>Description:</b> {{ task.description or '-' }}</p>
+  <p><b>Priority:</b> <span class="badge {{ task.priority }}">{{ task.priority }}</span></p>
+  <p><b>Deadline:</b> {{ task.deadline or '-' }}
+     {% if is_overdue(task) %}<span class="overdue">(Overdue)</span>{% endif %}</p>
+  <p><b>Status:</b> {{ task.status }}</p>
+  <p><b>Created:</b> {{ task.created_at }}</p>
+  <p><b>Completed:</b> {{ task.completed_at or '-' }}</p>
+
+  <a class="btn" href="{{ url_for('edit_task', task_id=task.task_id) }}">Edit</a>
+  {% if task.status != 'Completed' %}
+  <form method="post" action="{{ url_for('complete_task', task_id=task.task_id) }}" style="display:inline">
+    <button class="btn green" type="submit">Mark as Completed</button>
+  </form>
+  {% endif %}
+  <!-- class "confirm-delete" makes main.js ask "Are you sure?" -->
+  <form method="post" action="{{ url_for('delete_task', task_id=task.task_id) }}" class="confirm-delete" style="display:inline">
+    <button class="btn red" type="submit">Delete</button>
+  </form>
+  <a class="btn grey" href="{{ url_for('dashboard') }}">Back</a>
+</div>
+{% endblock %}
