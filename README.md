@@ -1,8 +1,7 @@
 # Task-Manager-System
-This is a web project for our practical exam for web app development course at O6U  
-# Task Management System
+### This is a web project for our practical exam for web app development course at O6U  
 
-A small task manager built as a course project. You create an account, log in, and add, edit and follow your tasks until they are done.
+#### A small task manager built as a course project. You create an account, log in, and add, edit and follow your tasks until they are done.
 
 ## Features
 
