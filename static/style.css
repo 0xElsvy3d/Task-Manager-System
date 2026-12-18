@@ -1,0 +1,30 @@
+/* style.css : the look of all pages (same colors, fonts and buttons everywhere). */
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; color: #222; }
+.container { max-width: 900px; margin: 20px auto; padding: 0 12px; }
+.navbar { background: #2c3e75; color: white; padding: 12px 20px; display: flex;
+          justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.navbar a { color: white; text-decoration: none; margin-left: 14px; }
+.card { background: white; border-radius: 8px; padding: 18px; margin-bottom: 16px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h1, h2 { margin-top: 0; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+input, select, textarea { width: 100%; padding: 9px; border: 1px solid #bbb; border-radius: 5px; font-size: 15px; }
+textarea { height: 90px; }
+.btn { display: inline-block; background: #2c3e75; color: white; border: 0; padding: 9px 16px;
+       border-radius: 5px; text-decoration: none; cursor: pointer; font-size: 15px; margin-top: 10px; }
+.btn.green { background: #2e8b57; }
+.btn.red { background: #c0392b; }
+.btn.grey { background: #777; }
+.msg { padding: 10px 14px; border-radius: 5px; margin-bottom: 12px; }
+.msg.success { background: #d9f2e3; color: #1d6b3d; }
+.msg.error { background: #fadbd8; color: #a93226; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; align-items: end; }
+.progress-bar { background: #ddd; border-radius: 10px; height: 18px; overflow: hidden; }
+.progress-bar div { background: #2e8b57; height: 100%; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid #e3e3e3; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 13px; color: white; }
+.High { background: #c0392b; } .Medium { background: #e69b1e; } .Low { background: #2e8b57; }
+.overdue { color: #c0392b; font-weight: bold; }
+.table-wrap { overflow-x: auto; }   /* lets the table scroll on a phone */
