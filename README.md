@@ -22,6 +22,21 @@
 | Database | SQLite (a single file, `tasks.db`) |
 | Pages | HTML + CSS + JavaScript |
 
+## Get the project
+
+**Windows or Linux, without Git**
+
+1. Open the repository page and click the green **Code** button, then **Download ZIP**.
+2. Unzip the file: on Windows right-click it and choose **Extract All**; on Linux run `unzip Task-Manager-System-main.zip`.
+3. Open a terminal in the folder that contains `app.py`.
+
+**With Git (Windows or Linux)**
+
+```
+git clone https://github.com/0xElsvy3d/Task-Manager-System.git
+cd Task-Manager-System
+```
+
 ## Requirements
 
 - Python 3 installed on your machine.
